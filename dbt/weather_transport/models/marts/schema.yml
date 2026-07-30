@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: fct_transport_departures
+    description: "Départs de transports publics enrichis avec les indicateurs de retard."
+
+    columns:
+      - name: departure_id
+        tests:
+          - not_null
+          - unique
+
+      - name: scheduled_departure_at
+        tests:
+          - not_null
+
+      - name: delay_minutes
+        tests:
+          - not_null
+
+      - name: delay_category
+        tests:
+          - not_null
+
+  - name: fct_hourly_weather
+    description: "Mesures météorologiques horaires dédupliquées pour Genève."
+
+    columns:
+      - name: weather_record_id
+        tests:
+          - not_null
+          - unique
+
+      - name: observed_at
+        tests:
+          - not_null
+
+      - name: weather_condition
+        tests:
+          - not_null
+
+  - name: mart_weather_impact
+    description: "Jointure analytique entre les départs et les conditions météo horaires."
+
+    columns:
+      - name: departure_id
+        tests:
+          - not_null
+          - unique
+
+  - name: mart_transport_hourly_performance
+    description: "Performance horaire des transports publics à Genève."
+
+    columns:
+      - name: departure_date
+        tests:
+          - not_null
+
+      - name: departure_hour
+        tests:
+          - not_null

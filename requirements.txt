@@ -1,0 +1,12 @@
+requests
+pandas
+pyarrow
+psycopg[binary]
+sqlalchemy
+python-dotenv
+pydantic
+tenacity
+dbt-postgres
+pytest
+pytest-cov
+ruff

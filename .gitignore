@@ -1,0 +1,54 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Airflow
+airflow/logs/*
+!airflow/logs/.gitkeep
+airflow/config/simple_auth_manager_passwords.json.generated
+
+# dbt
+dbt/**/target/
+dbt/**/logs/
+dbt/**/dbt_packages/
+
+# Data
+data/raw/**/*.json
+data/raw/**/*.parquet
+data/processed/**/*.parquet
+
+# Metabase local database
+metabase-data/
+metabase.db*
+*.mv.db
+*.trace.db
+
+# PostgreSQL local data
+postgres-data/
+pgdata/
+
+# Docker
+*.pid
+docker-compose.override.yml
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+.cache/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

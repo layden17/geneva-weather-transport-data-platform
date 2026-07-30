@@ -1,0 +1,25 @@
+name: "weather_transport"
+version: "1.0.0"
+config-version: 2
+
+profile: "weather_transport"
+
+model-paths:
+  - "models"
+
+test-paths:
+  - "tests"
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  weather_transport:
+    staging:
+      +schema: staging
+      +materialized: view
+
+    marts:
+      +schema: analytics
+      +materialized: table
